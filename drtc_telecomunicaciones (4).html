@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRTC Puno — Telecomunicaciones</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#042C53;--navy2:#0C447C;--navy3:#185FA5;--navy4:#378ADD;--navy5:#B5D4F4;--navy6:#E6F1FB;
+  --teal1:#04342C;--teal2:#085041;--teal3:#0F6E56;--teal4:#1D9E75;--teal5:#9FE1CB;--teal6:#E1F5EE;
+  --amber1:#412402;--amber2:#633806;--amber3:#854F0B;--amber4:#BA7517;--amber5:#FAC775;--amber6:#FAEEDA;
+  --coral1:#4A1B0C;--coral2:#712B13;--coral3:#993C1D;--coral4:#D85A30;--coral5:#F5C4B3;--coral6:#FAECE7;
+  --purple1:#26215C;--purple2:#3C3489;--purple3:#534AB7;--purple4:#7F77DD;--purple5:#CECBF6;--purple6:#EEEDFE;
+  --gray0:#2C2C2A;--gray1:#444441;--gray2:#5F5E5A;--gray3:#888780;--gray4:#B4B2A9;--gray5:#D3D1C7;--gray6:#F1EFE8;
+  --red3:#A32D2D;--red4:#E24B4A;--red5:#F7C1C1;--red6:#FCEBEB;
+  --bg:#f0ede8;
+  --surface:#ffffff;
+  --border:rgba(0,0,0,0.09);
+  --border-md:rgba(0,0,0,0.15);
+  --text:#1a1918;
+  --muted:#5F5E5A;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;}
+
+/* ── HEADER ── */
+.hdr{background:var(--navy);position:sticky;top:0;z-index:100;}
+.hdr-bar{height:4px;background:linear-gradient(90deg,var(--teal4) 0%,var(--navy4) 50%,var(--purple4) 100%);}
+.hdr-inner{max-width:1280px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.hdr-brand{display:flex;align-items:center;gap:12px;}
+.hdr-icon{width:38px;height:38px;border-radius:10px;background:var(--navy3);border:1.5px solid var(--navy4);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hdr-title{font-size:15px;font-weight:700;color:#fff;letter-spacing:.01em;}
+.hdr-sub{font-size:11px;color:var(--navy5);letter-spacing:.06em;text-transform:uppercase;font-weight:500;}
+.hdr-nav{display:flex;gap:4px;}
+.nav-btn{background:transparent;border:none;color:rgba(255,255,255,.6);padding:7px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;transition:all .15s;font-family:inherit;}
+.nav-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
+.nav-btn.active{background:var(--navy3);color:#fff;}
+
+/* ── LAYOUT ── */
+.main{max-width:1280px;margin:0 auto;padding:1.75rem 1.5rem;}
+.view{display:none;}.view.active{display:block;}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:1.75rem;}
+.scard{background:var(--surface);border:.5px solid var(--border-md);border-radius:14px;padding:1.1rem 1.25rem;display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden;}
+.scard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.scard.c-blue::before{background:var(--navy4);}
+.scard.c-teal::before{background:var(--teal4);}
+.scard.c-amber::before{background:var(--amber4);}
+.scard.c-purple::before{background:var(--purple4);}
+.scard.c-coral::before{background:var(--coral4);}
+.scard-ico{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;margin-top:2px;}
+.scard.c-blue .scard-ico{background:var(--navy6);color:var(--navy3);}
+.scard.c-teal .scard-ico{background:var(--teal6);color:var(--teal3);}
+.scard.c-amber .scard-ico{background:var(--amber6);color:var(--amber3);}
+.scard.c-purple .scard-ico{background:var(--purple6);color:var(--purple3);}
+.scard.c-coral .scard-ico{background:var(--coral6);color:var(--coral3);}
+.scard-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.07em;line-height:1;}
+.scard-val{font-size:26px;font-weight:700;color:var(--text);line-height:1.15;margin-top:4px;}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap;}
+.toolbar-l{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap;}
+.sbox{display:flex;align-items:center;background:var(--surface);border:.5px solid var(--border-md);border-radius:9px;padding:0 11px;gap:8px;min-width:240px;}
+.sbox i{color:var(--muted);font-size:16px;}
+.sbox input{border:none;background:transparent;outline:none;font-size:13px;color:var(--text);padding:8px 0;width:100%;font-family:inherit;}
+.fsel{background:var(--surface);border:.5px solid var(--border-md);border-radius:9px;padding:8px 11px;font-size:13px;color:var(--text);outline:none;cursor:pointer;font-family:inherit;}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;font-family:inherit;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--navy2);}
+.btn-ghost{background:var(--surface);color:var(--text);border:.5px solid var(--border-md);}
+.btn-ghost:hover{background:var(--gray6);}
+.btn-teal{background:var(--teal6);color:var(--teal2);border:.5px solid var(--teal5);}
+.btn-teal:hover{background:var(--teal5);}
+.btn-sm{padding:6px 13px;font-size:12px;}
+
+/* ── TABLE ── */
+.twrap{background:var(--surface);border:.5px solid var(--border-md);border-radius:14px;overflow:hidden;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead{background:var(--gray6);border-bottom:.5px solid var(--border-md);}
+th{padding:11px 14px;text-align:left;font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;}
+td{padding:11px 14px;border-bottom:.5px solid var(--border);color:var(--text);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--navy6);}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.b-blue{background:var(--navy6);color:var(--navy2);}
+.b-teal{background:var(--teal6);color:var(--teal2);}
+.b-amber{background:var(--amber6);color:var(--amber2);}
+.b-purple{background:var(--purple6);color:var(--purple2);}
+.b-coral{background:var(--coral6);color:var(--coral2);}
+
+/* ── COMP LIST IN TABLE ── */
+.clist{display:flex;flex-direction:column;gap:5px;}
+.citem{display:flex;align-items:center;gap:7px;}
+.cname{font-weight:600;font-size:12px;color:var(--text);}
+.cqty{font-size:11px;font-weight:700;color:var(--teal2);background:var(--teal6);border:.5px solid var(--teal5);padding:1px 8px;border-radius:12px;white-space:nowrap;}
+
+/* ── ACTION BUTTONS ── */
+.abtn{background:transparent;border:none;cursor:pointer;padding:5px 7px;border-radius:7px;font-size:16px;color:var(--muted);transition:all .15s;line-height:1;}
+.abtn:hover.v{background:var(--teal6);color:var(--teal3);}
+.abtn:hover.e{background:var(--navy6);color:var(--navy3);}
+.abtn:hover.d{background:var(--red6);color:var(--red3);}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:3.5rem 1rem;color:var(--muted);}
+.empty i{font-size:52px;opacity:.25;display:block;margin-bottom:1rem;}
+.empty p{font-size:15px;font-weight:500;}
+
+/* ── MODAL OVERLAY ── */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(4,20,40,.55);z-index:200;overflow-y:auto;padding:1.5rem;}
+.moverlay.open{display:flex;align-items:flex-start;justify-content:center;}
+.modal{background:var(--surface);border-radius:18px;width:100%;max-width:700px;margin:auto;box-shadow:0 12px 40px rgba(4,44,83,.22);}
+.mhdr{padding:1.4rem 1.6rem 1.1rem;border-bottom:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mhdr-left{display:flex;align-items:center;gap:10px;}
+.mhdr-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.mhdr-ico.blue{background:var(--navy6);color:var(--navy3);}
+.mhdr-ico.teal{background:var(--teal6);color:var(--teal3);}
+.mtitle{font-size:16px;font-weight:700;color:var(--text);}
+.mbody{padding:1.4rem 1.6rem;}
+.mfooter{padding:1rem 1.6rem;border-top:.5px solid var(--border);display:flex;justify-content:flex-end;gap:10px;}
+
+/* ── FORM ── */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fi{display:flex;flex-direction:column;gap:5px;}
+.fi.full{grid-column:1/-1;}
+.flabel{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;}
+.finput{background:var(--bg);border:.5px solid var(--border-md);border-radius:9px;padding:9px 13px;font-size:13px;color:var(--text);outline:none;font-family:inherit;width:100%;transition:border-color .15s;}
+.finput:focus{border-color:var(--navy4);background:#fff;}
+textarea.finput{resize:vertical;min-height:60px;}
+
+/* ── COMPONENTES SECTION ── */
+.comp-section{background:var(--navy6);border:.5px solid var(--navy5);border-radius:14px;padding:1.1rem 1.2rem;margin-top:1.2rem;}
+.comp-section.is-recojo{background:var(--coral6);border-color:var(--coral5);}
+.comp-section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.comp-section-title{font-size:12px;font-weight:700;color:var(--navy2);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:7px;}
+.comp-section.is-recojo .comp-section-title{color:var(--coral2);}
+.comp-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+
+/* ── TOGGLE TIPO ENTREGA/RECOJO ── */
+.type-toggle{display:flex;gap:8px;}
+.type-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid var(--border-md);background:var(--surface);color:var(--muted);font-family:inherit;transition:all .15s;}
+.type-opt.entrega.active{background:var(--teal6);border-color:var(--teal4);color:var(--teal2);}
+.type-opt.recojo.active{background:var(--coral6);border-color:var(--coral4);color:var(--coral2);}
+.badge-tipo{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge-tipo.entrega{background:var(--teal6);color:var(--teal2);}
+.badge-tipo.recojo{background:var(--coral6);color:var(--coral2);}
+
+/* fila de componente */
+.crow{background:#fff;border:.5px solid var(--navy5);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:8px;}
+.crow-num{width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.crow-name{flex:1;min-width:0;}
+.crow-qty{width:72px;flex-shrink:0;}
+.crow-unit{width:110px;flex-shrink:0;}
+.crow-del{background:transparent;border:none;cursor:pointer;color:var(--gray3);font-size:17px;padding:3px 5px;border-radius:6px;transition:all .15s;line-height:1;}
+.crow-del:hover{background:var(--red6);color:var(--red3);}
+.crow .finput{background:var(--bg);padding:7px 10px;font-size:13px;}
+
+/* pill "nuevo componente personalizado" */
+.new-comp-pill{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;background:var(--amber6);border:.5px solid var(--amber5);border-radius:20px;font-size:12px;font-weight:700;color:var(--amber2);cursor:pointer;white-space:nowrap;border-style:dashed;transition:background .15s;}
+.new-comp-pill:hover{background:var(--amber5);}
+
+/* ── DETAIL MODAL ── */
+.dsec{margin-bottom:1.3rem;}
+.dsec-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding-bottom:6px;border-bottom:.5px solid var(--border);margin-bottom:.8rem;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.dfield label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px;}
+.dfield .dval{font-size:14px;font-weight:600;color:var(--text);}
+.dcomp-table{width:100%;border-collapse:collapse;font-size:13px;}
+.dcomp-table th{padding:7px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;background:var(--gray6);border-bottom:.5px solid var(--border);}
+.dcomp-table td{padding:9px 12px;border-bottom:.5px solid var(--border);}
+.dcomp-table tr:last-child td{border-bottom:none;}
+
+/* ── REPORT ── */
+.rgroup{margin-bottom:2rem;}
+.rgroup-title{font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;padding-bottom:7px;border-bottom:2.5px solid var(--navy5);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+.rgroup-meta{font-size:12px;font-weight:400;color:var(--muted);text-transform:none;letter-spacing:0;}
+
+/* ── INVENTARIO ── */
+.inv-toggle{display:flex;background:var(--surface);border:.5px solid var(--border-md);border-radius:9px;padding:3px;gap:2px;}
+.inv-toggle-btn{display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:inherit;transition:all .15s;}
+.inv-toggle-btn.active{background:var(--navy);color:#fff;}
+
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.inv-card{background:var(--surface);border:.5px solid var(--border-md);border-radius:16px;overflow:hidden;}
+.inv-card-hdr{background:var(--navy);padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;}
+.inv-card-muni{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:14.5px;}
+.inv-card-net{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.15);color:#fff;white-space:nowrap;}
+.inv-card-body{padding:.4rem .2rem;}
+.inv-row{display:flex;align-items:center;gap:10px;padding:9px 1.2rem;border-bottom:.5px solid var(--border);}
+.inv-row:last-child{border-bottom:none;}
+.inv-row-name{flex:1;font-size:13px;font-weight:600;color:var(--text);}
+.inv-row-nums{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.inv-pill{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;min-width:30px;text-align:center;}
+.inv-pill.ent{background:var(--teal6);color:var(--teal2);}
+.inv-pill.rec{background:var(--coral6);color:var(--coral2);}
+.inv-pill.net{background:var(--navy6);color:var(--navy2);min-width:40px;}
+.inv-pill.zero{background:var(--gray6);color:var(--gray3);}
+.inv-bar-wrap{padding:0 1.2rem 12px;}
+.inv-bar-track{height:6px;background:var(--gray6);border-radius:4px;overflow:hidden;display:flex;}
+.inv-bar-ent{background:var(--teal4);height:100%;}
+.inv-bar-rec{background:var(--coral4);height:100%;}
+.inv-legend{display:flex;align-items:center;gap:16px;margin-bottom:1rem;font-size:12px;color:var(--muted);font-weight:600;}
+.inv-legend span{display:flex;align-items:center;gap:6px;}
+.inv-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+.matrix-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+.matrix-table th{background:var(--gray6);padding:9px 12px;text-align:center;font-weight:700;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;border-bottom:.5px solid var(--border-md);white-space:nowrap;}
+.matrix-table th:first-child{text-align:left;position:sticky;left:0;background:var(--gray6);z-index:2;}
+.matrix-table td{padding:8px 12px;text-align:center;border-bottom:.5px solid var(--border);color:var(--text);}
+.matrix-table td:first-child{text-align:left;font-weight:600;position:sticky;left:0;background:var(--surface);z-index:1;}
+.matrix-table tr:hover td{background:var(--navy6);}
+.matrix-table tr:hover td:first-child{background:var(--navy6);}
+.matrix-cell{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1;}
+.matrix-net{font-weight:700;}
+.matrix-sub{font-size:9.5px;color:var(--muted);font-weight:500;}
+.matrix-wrap{overflow-x:auto;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:1.75rem;right:1.75rem;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:999;display:flex;align-items:center;gap:9px;transform:translateY(90px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok{background:var(--teal2);color:#fff;}
+.toast.err{background:var(--red3);color:#fff;}
+.toast.info{background:var(--navy);color:#fff;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media(max-width:640px){
+  .fg{grid-template-columns:1fr;}
+  .crow{flex-wrap:wrap;}
+  .crow-qty,.crow-unit{width:calc(50% - 4px);}
+  .hdr-sub{display:none;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ── LOGIN ── */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,var(--navy3) 100%);padding:1.5rem;}
+.login-card{background:var(--surface);border-radius:18px;width:100%;max-width:380px;padding:2.2rem 2rem 1.8rem;box-shadow:0 20px 60px rgba(4,44,83,.35);}
+.login-ico{width:54px;height:54px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;}
+.login-title{font-size:17px;font-weight:700;color:var(--text);text-align:center;}
+.login-sub{font-size:12px;color:var(--muted);text-align:center;margin-top:4px;margin-bottom:1.6rem;letter-spacing:.02em;}
+.login-form{display:flex;flex-direction:column;gap:13px;}
+.login-err{display:none;background:var(--red6);color:var(--red3);border:.5px solid var(--red5);border-radius:9px;padding:9px 12px;font-size:12.5px;font-weight:600;align-items:center;gap:7px;}
+.login-err.show{display:flex;}
+.pwd-wrap{position:relative;}
+.pwd-wrap .finput{padding-right:38px;}
+.pwd-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;cursor:pointer;color:var(--muted);font-size:17px;padding:5px;line-height:1;}
+.login-foot{text-align:center;font-size:11px;color:var(--gray4);margin-top:1.4rem;}
+.app-hidden{display:none !important;}
+.btn-block{width:100%;justify-content:center;}
+.login-forgot{text-align:right;}
+.login-forgot a{font-size:11.5px;color:var(--navy3);font-weight:600;cursor:pointer;text-decoration:none;}
+.login-forgot a:hover{text-decoration:underline;}
+.hint-box{background:var(--amber6);border:.5px solid var(--amber5);border-radius:10px;padding:12px 14px;margin-top:4px;}
+.hint-box-title{font-size:11px;font-weight:700;color:var(--amber2);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.hint-box-text{font-size:13px;color:var(--amber1);font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- ═══ PANTALLA DE LOGIN ═══ -->
+<div class="login-wrap" id="login-screen">
+  <div class="login-card">
+    <div class="login-ico"><i class="ti ti-antenna" style="font-size:26px;color:#fff"></i></div>
+    <div class="login-title">DRTC Puno — Telecomunicaciones</div>
+    <div class="login-sub">Área de Telecomunicaciones · Acceso restringido</div>
+    <div class="login-err" id="login-err"><i class="ti ti-alert-triangle"></i> <span>Usuario o contraseña incorrectos.</span></div>
+    <form class="login-form" onsubmit="return doLogin(event)">
+      <div class="fi">
+        <span class="flabel">Usuario</span>
+        <input type="text" id="login-user" class="finput" placeholder="correo@drtcpuno.gob.pe" autocomplete="username">
+      </div>
+      <div class="fi">
+        <span class="flabel">Contraseña</span>
+        <div class="pwd-wrap">
+          <input type="password" id="login-pass" class="finput" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="pwd-toggle" onclick="togglePwd()"><i class="ti ti-eye" id="pwd-eye-ico"></i></button>
+        </div>
+      </div>
+      <div class="login-forgot"><a onclick="openForgot()">¿Olvidaste tu contraseña?</a></div>
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:2px;"><i class="ti ti-login"></i> Ingresar</button>
+    </form>
+    <div class="login-foot">Acceso de uso interno · Personal autorizado del área</div>
+  </div>
+</div>
+
+<!-- ═══ MODAL RECUPERAR CONTRASEÑA ═══ -->
+<div class="moverlay" id="forgot-ov" onclick="if(event.target===this)closeForgot()">
+  <div class="modal" style="max-width:420px;">
+    <div class="mhdr">
+      <div class="mhdr-left">
+        <div class="mhdr-ico amber" style="background:var(--amber6);color:var(--amber3);"><i class="ti ti-key"></i></div>
+        <span class="mtitle">Recuperar acceso</span>
+      </div>
+      <button class="abtn" onclick="closeForgot()" style="font-size:20px"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="mbody">
+      <div class="fi">
+        <span class="flabel">Correo de recuperación registrado</span>
+        <input type="email" id="forgot-email" class="finput" placeholder="correo@drtcpuno.gob.pe">
+      </div>
+      <div id="forgot-result" style="margin-top:12px;"></div>
+    </div>
+    <div class="mfooter">
+      <button class="btn btn-ghost" onclick="closeForgot()">Cerrar</button>
+      <button class="btn btn-primary" onclick="checkForgot()"><i class="ti ti-search"></i> Ver pista</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP (oculta hasta iniciar sesión) ═══ -->
+<div id="app-content" class="app-hidden">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-bar"></div>
+  <div class="hdr-inner">
+    <div class="hdr-brand">
+      <div class="hdr-icon"><i class="ti ti-antenna" style="font-size:20px;color:#fff"></i></div>
+      <div>
+        <div class="hdr-title">DRTC Puno — Telecomunicaciones</div>
+        <div class="hdr-sub">Área de Telecomunicaciones · Dirección Regional</div>
+      </div>
+    </div>
+    <nav class="hdr-nav">
+      <button class="nav-btn active" id="nav-entregas" onclick="showView('entregas')">
+        <i class="ti ti-truck-delivery"></i> Entregas
+      </button>
+      <button class="nav-btn" id="nav-recojos" onclick="showView('recojos')">
+        <i class="ti ti-package-import"></i> Recojos
+      </button>
+      <button class="nav-btn" id="nav-inventario" onclick="showView('inventario')">
+        <i class="ti ti-chart-pie"></i> Inventario
+      </button>
+      <button class="nav-btn" id="nav-reporte" onclick="showView('reporte')">
+        <i class="ti ti-chart-bar"></i> Reporte
+      </button>
+      <button class="nav-btn" onclick="doLogout()" title="Cerrar sesión">
+        <i class="ti ti-logout"></i>
+      </button>
+      <span id="con-badge" style="font-size:11px;font-weight:700;color:var(--teal5);padding:0 4px;letter-spacing:.02em;white-space:nowrap;"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ═══ VISTA ENTREGAS ═══ -->
+  <div class="view active" id="view-entregas">
+    <div class="stats-grid" id="stats-grid-entregas"></div>
+    <div class="toolbar">
+      <div class="toolbar-l">
+        <div class="sbox">
+          <i class="ti ti-search"></i>
+          <input type="text" id="search-input-entregas" placeholder="Buscar municipio, componente, ingeniero..." oninput="renderTable('entrega')">
+        </div>
+        <select class="fsel" id="filter-muni-entregas" onchange="renderTable('entrega')"><option value="">Todos los municipios</option></select>
+        <select class="fsel" id="filter-ing-entregas" onchange="renderTable('entrega')"><option value="">Todos los ingenieros</option></select>
+      </div>
+      <button class="btn btn-primary" onclick="openModal(null,'entrega')"><i class="ti ti-plus"></i> Nueva entrega</button>
+    </div>
+    <div class="twrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Fecha</th><th>Municipio / Localidad</th>
+          <th>Componentes entregados</th><th>Ubicación</th>
+          <th>Personal receptor</th><th>Ingeniero</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="tbody-entrega"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ VISTA RECOJOS ═══ -->
+  <div class="view" id="view-recojos">
+    <div class="stats-grid" id="stats-grid-recojos"></div>
+    <div class="toolbar">
+      <div class="toolbar-l">
+        <div class="sbox">
+          <i class="ti ti-search"></i>
+          <input type="text" id="search-input-recojos" placeholder="Buscar municipio, componente, ingeniero..." oninput="renderTable('recojo')">
+        </div>
+        <select class="fsel" id="filter-muni-recojos" onchange="renderTable('recojo')"><option value="">Todos los municipios</option></select>
+        <select class="fsel" id="filter-ing-recojos" onchange="renderTable('recojo')"><option value="">Todos los ingenieros</option></select>
+      </div>
+      <button class="btn btn-ghost" style="border-color:var(--coral4);color:var(--coral2);background:var(--coral6);" onclick="openModal(null,'recojo')"><i class="ti ti-plus"></i> Nuevo recojo</button>
+    </div>
+    <div class="twrap">
+      <table>
+        <thead><tr>
+          <th>#</th><th>Fecha</th><th>Municipio / Localidad</th>
+          <th>Componentes recogidos</th><th>Ubicación</th>
+          <th>Personal que entrega</th><th>Ingeniero</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="tbody-recojo"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ VISTA INVENTARIO (conteo visual) ═══ -->
+  <div class="view" id="view-inventario">
+    <div class="stats-grid" id="stats-grid-inv"></div>
+    <div class="toolbar">
+      <div class="toolbar-l">
+        <select class="fsel" id="inv-muni" onchange="renderInventario()"><option value="">Todos los municipios</option></select>
+        <select class="fsel" id="inv-comp" onchange="renderInventario()"><option value="">Todos los componentes</option></select>
+      </div>
+      <div class="inv-toggle">
+        <button class="inv-toggle-btn active" id="inv-view-cards" onclick="setInvView('cards')"><i class="ti ti-layout-grid"></i> Tarjetas</button>
+        <button class="inv-toggle-btn" id="inv-view-matrix" onclick="setInvView('matrix')"><i class="ti ti-table"></i> Tabla matriz</button>
+      </div>
+    </div>
+    <div id="inv-content"></div>
+  </div>
+
+  <!-- ═══ VISTA REPORTE ═══ -->
+  <div class="view" id="view-reporte">
+    <div class="toolbar">
+      <div class="toolbar-l">
+        <select class="fsel" id="rep-tipo" onchange="renderReport()">
+          <option value="">Entregas y recojos</option>
+          <option value="entrega">Solo entregas</option>
+          <option value="recojo">Solo recojos</option>
+        </select>
+        <select class="fsel" id="rep-muni" onchange="renderReport()"><option value="">Todos los municipios</option></select>
+        <select class="fsel" id="rep-ing" onchange="renderReport()"><option value="">Todos los ingenieros</option></select>
+      </div>
+      <button class="btn btn-ghost" onclick="exportCSV()"><i class="ti ti-download"></i> Exportar CSV</button>
+    </div>
+    <div id="rep-content"></div>
+  </div>
+
+</main>
+
+<!-- ═══ MODAL FORMULARIO ═══ -->
+<div class="moverlay" id="mov" onclick="closeModalIfOverlay(event)">
+  <div class="modal">
+    <div class="mhdr">
+      <div class="mhdr-left">
+        <div class="mhdr-ico blue"><i class="ti ti-package"></i></div>
+        <span class="mtitle" id="mtitle">Nuevo registro</span>
+      </div>
+      <button class="abtn" onclick="closeModal()" style="font-size:20px"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="mbody">
+      <div class="fg">
+        <div class="fi full">
+          <span class="flabel">Tipo de movimiento *</span>
+          <div class="type-toggle">
+            <button type="button" class="type-opt entrega active" id="topt-entrega" onclick="setTipo('entrega')"><i class="ti ti-truck-delivery"></i> Entrega a municipio</button>
+            <button type="button" class="type-opt recojo" id="topt-recojo" onclick="setTipo('recojo')"><i class="ti ti-package-import"></i> Recojo desde municipio</button>
+          </div>
+        </div>
+        <div class="fi"><span class="flabel" id="lbl-fecha">Fecha de entrega *</span><input type="date" id="f-fecha" class="finput"></div>
+        <div class="fi"><span class="flabel">Municipio / Localidad *</span><input type="text" id="f-muni" class="finput" placeholder="Ej: Juliaca, Lampa, Azángaro..."></div>
+        <div class="fi full"><span class="flabel">Ubicación específica *</span><input type="text" id="f-ubic" class="finput" placeholder="Ej: Jr. Lima 120, costado de la municipalidad..."></div>
+        <div class="fi"><span class="flabel" id="lbl-pers">Personal receptor *</span><input type="text" id="f-pers" class="finput" placeholder="Nombre y cargo"></div>
+        <div class="fi"><span class="flabel">Ingeniero a cargo *</span><input type="text" id="f-ing" class="finput" placeholder="Nombre del ingeniero"></div>
+        <div class="fi full"><span class="flabel">Observaciones</span><textarea id="f-obs" class="finput" placeholder="Estado de los componentes, condiciones de entrega..."></textarea></div>
+      </div>
+
+      <!-- SECCIÓN COMPONENTES -->
+      <div class="comp-section" id="comp-section-box">
+        <div class="comp-section-hdr">
+          <div class="comp-section-title" id="comp-section-title"><i class="ti ti-packages" aria-hidden="true"></i> Componentes entregados</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-teal btn-sm" onclick="openPickerModal()"><i class="ti ti-list-search"></i> Agregar de lista</button>
+            <button class="new-comp-pill" onclick="addCompRow('','','unidades',true)"><i class="ti ti-pencil-plus" style="font-size:15px"></i> Componente personalizado</button>
+          </div>
+        </div>
+        <div class="comp-rows" id="comp-rows">
+          <div class="empty" style="padding:1.5rem .5rem"><i class="ti ti-inbox" style="font-size:32px;margin-bottom:.4rem"></i><p style="font-size:13px">Agrega componentes usando los botones de arriba</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="mfooter">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveRegistro()"><i class="ti ti-check"></i> Guardar registro</button>
+    </div>
+    <input type="hidden" id="f-id">
+    <input type="hidden" id="f-tipo" value="entrega">
+  </div>
+</div>
+
+<!-- ═══ MODAL PICKER DE LISTA ═══ -->
+<div class="moverlay" id="picker-ov" onclick="if(event.target===this)closePicker()">
+  <div class="modal" style="max-width:560px;">
+    <div class="mhdr">
+      <div class="mhdr-left">
+        <div class="mhdr-ico teal"><i class="ti ti-list-search"></i></div>
+        <span class="mtitle">Seleccionar componentes</span>
+      </div>
+      <button class="abtn" onclick="closePicker()" style="font-size:20px"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="mbody" style="padding-bottom:.5rem;">
+      <div class="sbox" style="margin-bottom:12px;">
+        <i class="ti ti-search"></i>
+        <input type="text" id="picker-search" class="" style="border:none;background:transparent;outline:none;font-size:13px;color:var(--text);padding:7px 0;width:100%;font-family:inherit;" placeholder="Buscar componente..." oninput="renderPicker()">
+      </div>
+      <div id="picker-list" style="display:flex;flex-wrap:wrap;gap:7px;max-height:320px;overflow-y:auto;padding:2px 0 8px;"></div>
+    </div>
+    <div class="mfooter">
+      <button class="btn btn-ghost" onclick="closePicker()">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmPicker()"><i class="ti ti-check"></i> Agregar seleccionados</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DETALLE ═══ -->
+<div class="moverlay" id="dov" onclick="if(event.target===this)closeDetail()">
+  <div class="modal">
+    <div class="mhdr">
+      <div class="mhdr-left">
+        <div class="mhdr-ico teal"><i class="ti ti-file-description"></i></div>
+        <span class="mtitle" id="dtitle">Detalle del registro</span>
+      </div>
+      <button class="abtn" onclick="closeDetail()" style="font-size:20px"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="mbody" id="dbody"></div>
+    <div class="mfooter"><button class="btn btn-ghost" onclick="closeDetail()">Cerrar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+</div><!-- /#app-content -->
+
+<script>
+const SK='drtc_puno_v3';
+const AUTH_SK='drtc_puno_auth_v1';
+
+/* ──────── SUPABASE CONFIG ──────── */
+const SB_URL='https://mclfuzzgzrntvuagsdej.supabase.co';
+const SB_KEY='sb_publishable_pDGylzjYql2VpBSfIvKnow_iAVyYqFm';
+const SB_HEADERS={'Content-Type':'application/json','apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Prefer':'return=representation'};
+
+async function sbGet(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/registros?select=*&order=fecha.desc,created_at.desc`,{headers:SB_HEADERS});
+    if(!r.ok)throw new Error(r.status);
+    const data=await r.json();
+    /* Supabase devuelve componentes ya como array JS (jsonb), no hay que parsear */
+    return data.map(row=>({
+      id:row.id, tipo:row.tipo, fecha:row.fecha,
+      municipio:row.municipio, ubicacion:row.ubicacion,
+      personal:row.personal, ingeniero:row.ingeniero,
+      observaciones:row.observaciones||'',
+      componentes:Array.isArray(row.componentes)?row.componentes:[],
+    }));
+  }catch(e){console.error('sbGet',e);return null;}
+}
+
+async function sbInsert(reg){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/registros`,{method:'POST',headers:SB_HEADERS,body:JSON.stringify({
+      id:reg.id, tipo:reg.tipo, fecha:reg.fecha,
+      municipio:reg.municipio, ubicacion:reg.ubicacion,
+      personal:reg.personal, ingeniero:reg.ingeniero,
+      observaciones:reg.observaciones||null,
+      componentes:reg.componentes,
+    })});
+    return r.ok;
+  }catch(e){console.error('sbInsert',e);return false;}
+}
+
+async function sbUpdate(reg){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/registros?id=eq.${encodeURIComponent(reg.id)}`,{method:'PATCH',headers:SB_HEADERS,body:JSON.stringify({
+      tipo:reg.tipo, fecha:reg.fecha,
+      municipio:reg.municipio, ubicacion:reg.ubicacion,
+      personal:reg.personal, ingeniero:reg.ingeniero,
+      observaciones:reg.observaciones||null,
+      componentes:reg.componentes,
+    })});
+    return r.ok;
+  }catch(e){console.error('sbUpdate',e);return false;}
+}
+
+async function sbDelete(id){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/registros?id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:SB_HEADERS});
+    return r.ok;
+  }catch(e){console.error('sbDelete',e);return false;}
+}
+
+/* indicador de conexión en header */
+function setConBadge(online){
+  let b=document.getElementById('con-badge');
+  if(!b)return;
+  b.textContent=online?'● En línea':'● Sin conexión';
+  b.style.color=online?'var(--teal5)':'var(--amber5)';
+}
+
+/* ──────── CREDENCIALES ÚNICAS COMPARTIDAS ──────── */
+/* Usuario y contraseña fijos para todo el personal del área. */
+const APP_USER='telecom@drtcpuno.gob.pe';
+const APP_PASS='Telecom2026*';
+/* Correo vinculado para recuperación y pista de la contraseña (edítalos aquí). */
+const RECOVERY_EMAIL='telecom@drtcpuno.gob.pe';
+const PASSWORD_HINT='Nombre del área + año actual, termina con un símbolo (*)';
+
+function openForgot(){
+  document.getElementById('forgot-email').value='';
+  document.getElementById('forgot-result').innerHTML='';
+  document.getElementById('forgot-ov').classList.add('open');
+}
+function closeForgot(){document.getElementById('forgot-ov').classList.remove('open');}
+
+function checkForgot(){
+  const email=document.getElementById('forgot-email').value.trim().toLowerCase();
+  const res=document.getElementById('forgot-result');
+  if(!email){
+    res.innerHTML=`<div class="login-err show"><i class="ti ti-alert-triangle"></i> <span>Ingresa el correo registrado.</span></div>`;
+    return;
+  }
+  if(email===RECOVERY_EMAIL.toLowerCase()){
+    res.innerHTML=`<div class="hint-box">
+      <div class="hint-box-title"><i class="ti ti-bulb"></i> Pista de la contraseña</div>
+      <div class="hint-box-text">${esc(PASSWORD_HINT)}</div>
+    </div>`;
+  }else{
+    res.innerHTML=`<div class="login-err show"><i class="ti ti-alert-triangle"></i> <span>Ese correo no coincide con el registrado para esta cuenta.</span></div>`;
+  }
+}
+
+/* ──────── ALMACENAMIENTO DE SESIÓN (con respaldo si el navegador lo bloquea) ──────── */
+let memAuthFallback=false; // respaldo en memoria si sessionStorage no está disponible
+function authSet(){
+  try{sessionStorage.setItem(AUTH_SK,'1');}catch(e){memAuthFallback=true;}
+}
+function authGet(){
+  try{return sessionStorage.getItem(AUTH_SK)==='1'||memAuthFallback;}catch(e){return memAuthFallback;}
+}
+function authClear(){
+  try{sessionStorage.removeItem(AUTH_SK);}catch(e){}
+  memAuthFallback=false;
+}
+
+function togglePwd(){
+  const inp=document.getElementById('login-pass');
+  const ico=document.getElementById('pwd-eye-ico');
+  const show=inp.type==='password';
+  inp.type=show?'text':'password';
+  ico.className='ti ti-'+(show?'eye-off':'eye');
+}
+
+async function doLogin(ev){
+  ev.preventDefault();
+  const u=document.getElementById('login-user').value.trim().toLowerCase();
+  const p=document.getElementById('login-pass').value;
+  const errEl=document.getElementById('login-err');
+  if(u===APP_USER.toLowerCase()&&p===APP_PASS){
+    errEl.classList.remove('show');
+    authSet();
+    enterApp();
+  }else{
+    errEl.classList.add('show');
+  }
+  return false;
+}
+
+function doLogout(){
+  authClear();
+  document.getElementById('app-content').classList.add('app-hidden');
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  document.getElementById('login-err').classList.remove('show');
+}
+
+async function enterApp(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app-content').classList.remove('app-hidden');
+  /* mostrar spinner mientras carga desde Supabase */
+  ['tbody-entrega','tbody-recojo'].forEach(id=>{
+    const tb=document.getElementById(id);
+    if(tb)tb.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--muted)"><i class="ti ti-loader-2" style="font-size:24px;animation:spin 1s linear infinite;display:block;margin:0 auto .5rem"></i>Cargando datos...</td></tr>`;
+  });
+  await loadData();
+  refresh();
+}
+
+function checkAuth(){
+  if(authGet()){
+    enterApp();
+  }
+  /* si no está logueado, no pre-cargamos datos */
+}
+
+const UNIDADES=['unidades','metros','rollos','cajas','kits','piezas','juegos','pares','bobinas'];
+
+const CATALOGO_BASE=[
+  {cat:'Antenas',items:['Antena parabólica','Antena Yagi','Antena omnidireccional','Antena sectorial','Antena de grilla','Antena log-periódica']},
+  {cat:'LNB y cabezales',items:['LNB universal','LNB dual','LNB quad','LNB circular','Cabezal KU']},
+  {cat:'Routers y switches',items:['Router Mikrotik','Switch PoE','Access Point','Modem ADSL','ONU/ONT','Splitter óptico','Media converter']},
+  {cat:'Cables',items:['Cable UTP Cat6','Cable coaxial RG6','Cable de fibra óptica','Cable de alimentación','Cable HDMI','Cable de tierra']},
+  {cat:'Conectores',items:['Conector F (macho)','Conector F (hembra)','Conector RJ45','Conector SC/APC','Conector SC/UPC','Conector FC/UPC','Pigtail SC/APC','Pigtail SC/UPC','Patch cord']},
+  {cat:'Fijaciones',items:['Tarugos','Tirafones','Pernos galvanizados','Tuercas','Arandelas planas','Arandelas de presión','Tornillos autoroscantes','Espárragos']},
+  {cat:'Mástiles y soportes',items:['Mástil 1.5m','Mástil 2m','Mástil 3m','Soporte de mástil','Abrazadera simple','Abrazadera doble','Tensor de acero','Tirante de acero','Base mástil piso']},
+  {cat:'Distribución',items:['Regleta de distribución','Regleta eléctrica','Patch panel','Divisor de señal 2 vías','Divisor 4 vías','Divisor 8 vías','Splitter coaxial']},
+  {cat:'Energía',items:['Fuente de alimentación','Regulador de voltaje','UPS','Batería 12V','Panel solar','Controlador solar','Inversor']},
+  {cat:'Infraestructura',items:['Rack 6U','Rack 12U','Gabinete metálico','Canaleta PVC','Ducto PVC','Tubo conduit','Tablero eléctrico']},
+  {cat:'Sellado y protección',items:['Sellador siliconado','Cinta autofundente','Cinta aislante','Cinta vulcanizante','Protector de pararrayos','Grapa de tierra']},
+];
+
+let registros=[];
+let pickerSel=new Set();
+
+async function loadData(){
+  setConBadge(null); /* mientras carga, nada */
+  const remoto=await sbGet();
+  if(remoto!==null){
+    registros=remoto;
+    /* sincronizar respaldo local */
+    try{localStorage.setItem(SK,JSON.stringify(registros));}catch(_){}
+    setConBadge(true);
+  }else{
+    /* sin internet: usar respaldo local */
+    try{registros=JSON.parse(localStorage.getItem(SK)||'[]');}catch(_){registros=[];}
+    setConBadge(false);
+    toast('Sin conexión. Mostrando datos guardados localmente.','info');
+  }
+}
+function genId(){return 'r_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fDate(d){if(!d)return'—';const[y,m,dd]=d.split('-');return `${dd}/${m}/${y}`;}
+function totalU(r){return(r.componentes||[]).reduce((s,c)=>s+(parseInt(c.cantidad)||0),0);}
+
+function showView(n){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+n).classList.add('active');
+  document.getElementById('nav-'+n).classList.add('active');
+  if(n==='reporte')renderReport();
+  if(n==='inventario')renderInventario();
+}
+
+function getMusnis(tipo){return[...new Set(registros.filter(r=>!tipo||r.tipo===tipo).map(r=>r.municipio))].sort();}
+function getIngs(tipo){return[...new Set(registros.filter(r=>!tipo||r.tipo===tipo).map(r=>r.ingeniero))].sort();}
+function getCompNames(){return[...new Set(registros.flatMap(r=>(r.componentes||[]).map(c=>c.nombre)))].sort((a,b)=>a.localeCompare(b));}
+
+function populateFilters(){
+  const muAll=getMusnis(),inAll=getIngs();
+  [['filter-muni-entregas','entrega'],['filter-muni-recojos','recojo']].forEach(([id,tipo])=>{
+    const s=document.getElementById(id),v=s.value,mu=getMusnis(tipo);
+    s.innerHTML='<option value="">Todos los municipios</option>'+mu.map(m=>`<option value="${esc(m)}"${m===v?' selected':''}>${esc(m)}</option>`).join('');
+  });
+  [['filter-ing-entregas','entrega'],['filter-ing-recojos','recojo']].forEach(([id,tipo])=>{
+    const s=document.getElementById(id),v=s.value,in_=getIngs(tipo);
+    s.innerHTML='<option value="">Todos los ingenieros</option>'+in_.map(i=>`<option value="${esc(i)}"${i===v?' selected':''}>${esc(i)}</option>`).join('');
+  });
+  ['rep-muni','inv-muni'].forEach(id=>{
+    const s=document.getElementById(id),v=s.value;
+    s.innerHTML='<option value="">Todos los municipios</option>'+muAll.map(m=>`<option value="${esc(m)}"${m===v?' selected':''}>${esc(m)}</option>`).join('');
+  });
+  const s=document.getElementById('rep-ing'),v=s.value;
+  s.innerHTML='<option value="">Todos los ingenieros</option>'+inAll.map(i=>`<option value="${esc(i)}"${i===v?' selected':''}>${esc(i)}</option>`).join('');
+  const ic=document.getElementById('inv-comp'),vc=ic.value,comps=getCompNames();
+  ic.innerHTML='<option value="">Todos los componentes</option>'+comps.map(c=>`<option value="${esc(c)}"${c===vc?' selected':''}>${esc(c)}</option>`).join('');
+}
+
+function getFiltered(tipo){
+  const sufijo=tipo==='entrega'?'entregas':'recojos';
+  const q=(document.getElementById('search-input-'+sufijo)||{value:''}).value.toLowerCase();
+  const mu=(document.getElementById('filter-muni-'+sufijo)||{value:''}).value;
+  const ing=(document.getElementById('filter-ing-'+sufijo)||{value:''}).value;
+  return registros.filter(r=>{
+    if(r.tipo!==tipo)return false;
+    const cn=(r.componentes||[]).map(c=>c.nombre).join(' ');
+    const mq=!q||[r.municipio,r.ingeniero,r.personal,r.ubicacion,cn].some(v=>v&&v.toLowerCase().includes(q));
+    return mq&&(!mu||r.municipio===mu)&&(!ing||r.ingeniero===ing);
+  });
+}
+
+function renderStats(){
+  renderStatsFor('entrega','stats-grid-entregas','Entregas','c-blue','c-teal','c-amber','c-purple','c-coral','ti-truck-delivery');
+  renderStatsFor('recojo','stats-grid-recojos','Recojos','c-coral','c-amber','c-teal','c-purple','c-blue','ti-package-import');
+}
+
+function renderStatsFor(tipo,gridId,label,c1,c2,c3,c4,c5,icoMain){
+  const data=registros.filter(r=>r.tipo===tipo);
+  const total=data.length;
+  const munis=new Set(data.map(r=>r.municipio)).size;
+  const totalItems=data.reduce((s,r)=>s+totalU(r),0);
+  const tipos=new Set(data.flatMap(r=>(r.componentes||[]).map(c=>c.nombre.toLowerCase()))).size;
+  const ings=new Set(data.map(r=>r.ingeniero)).size;
+  document.getElementById(gridId).innerHTML=`
+    <div class="scard ${c1}"><div class="scard-ico"><i class="ti ${icoMain}" aria-hidden="true"></i></div>
+      <div><div class="scard-label">${label}</div><div class="scard-val">${total}</div></div></div>
+    <div class="scard ${c2}"><div class="scard-ico"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+      <div><div class="scard-label">Municipios</div><div class="scard-val">${munis}</div></div></div>
+    <div class="scard ${c3}"><div class="scard-ico"><i class="ti ti-box" aria-hidden="true"></i></div>
+      <div><div class="scard-label">Unidades</div><div class="scard-val">${totalItems.toLocaleString()}</div></div></div>
+    <div class="scard ${c4}"><div class="scard-ico"><i class="ti ti-packages" aria-hidden="true"></i></div>
+      <div><div class="scard-label">Tipos de comp.</div><div class="scard-val">${tipos}</div></div></div>
+    <div class="scard ${c5}"><div class="scard-ico"><i class="ti ti-user-check" aria-hidden="true"></i></div>
+      <div><div class="scard-label">Ingenieros</div><div class="scard-val">${ings}</div></div></div>
+  `;
+}
+
+function renderTable(tipo){
+  const data=getFiltered(tipo);
+  const tb=document.getElementById('tbody-'+tipo);
+  const totalTipo=registros.filter(r=>r.tipo===tipo).length;
+  if(!data.length){
+    tb.innerHTML=`<tr><td colspan="8"><div class="empty"><i class="ti ti-database-off" aria-hidden="true"></i><p>${totalTipo?'Sin resultados para esta búsqueda.':`Aún no hay ${tipo==='entrega'?'entregas':'recojos'} registrados. Crea el primero.`}</p></div></td></tr>`;
+    return;
+  }
+  tb.innerHTML=data.map((r,i)=>{
+    const comps=r.componentes||[];
+    const ch=comps.length?`<div class="clist">${comps.map(c=>`<div class="citem"><span class="cname">${esc(c.nombre)}</span><span class="cqty">${esc(c.cantidad)} ${esc(c.unidad||'u.')}</span></div>`).join('')}</div>`:'<span style="color:var(--muted);font-size:12px">—</span>';
+    return `<tr>
+      <td style="color:var(--muted);font-weight:700">${i+1}</td>
+      <td style="white-space:nowrap;font-weight:500">${fDate(r.fecha)}</td>
+      <td><span class="badge b-blue"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>${esc(r.municipio)}</span></td>
+      <td>${ch}</td>
+      <td style="color:var(--muted);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.ubicacion)}">${esc(r.ubicacion)}</td>
+      <td style="white-space:nowrap">${esc(r.personal)}</td>
+      <td><span class="badge b-teal"><i class="ti ti-hard-hat" style="font-size:11px" aria-hidden="true"></i>${esc(r.ingeniero)}</span></td>
+      <td><div style="display:flex;gap:5px">
+        <button class="abtn v" title="Ver detalle" onclick="viewRegistro('${r.id}')"><i class="ti ti-eye"></i></button>
+        <button class="abtn e" title="Editar" onclick="editRegistro('${r.id}')"><i class="ti ti-edit"></i></button>
+        <button class="abtn d" title="Eliminar" onclick="deleteRegistro('${r.id}')"><i class="ti ti-trash"></i></button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ──────── COMP ROWS ──────── */
+let rowN=0;
+function hasRows(){return document.querySelectorAll('.crow').length>0;}
+
+function addCompRow(nombre='',cantidad='',unidad='unidades',focus=false){
+  rowN++;
+  const n=rowN;
+  const cr=document.getElementById('comp-rows');
+  const emp=cr.querySelector('.empty');
+  if(emp)emp.remove();
+  const row=document.createElement('div');
+  row.className='crow'; row.id='cr-'+n;
+  row.innerHTML=`
+    <div class="crow-num">${cr.querySelectorAll('.crow').length+1}</div>
+    <div class="crow-name">
+      <input type="text" class="finput cn-inp" placeholder="Nombre del componente" value="${esc(nombre)}" style="width:100%">
+    </div>
+    <div class="crow-qty"><input type="number" class="finput cq-inp" placeholder="Cant." min="1" value="${esc(cantidad)}" style="width:100%"></div>
+    <div class="crow-unit"><select class="finput cu-sel" style="width:100%">${UNIDADES.map(u=>`<option value="${u}"${u===unidad?' selected':''}>${u}</option>`).join('')}</select></div>
+    <button class="crow-del" onclick="removeRow('cr-${n}')" title="Quitar"><i class="ti ti-x"></i></button>
+  `;
+  cr.appendChild(row);
+  renum();
+  if(focus) row.querySelector('.cn-inp').focus();
+}
+
+function removeRow(id){
+  const el=document.getElementById(id);
+  if(el){el.remove();renum();}
+  if(!hasRows()){
+    document.getElementById('comp-rows').innerHTML=`<div class="empty" style="padding:1.5rem .5rem"><i class="ti ti-inbox" style="font-size:32px;margin-bottom:.4rem"></i><p style="font-size:13px">Agrega componentes usando los botones de arriba</p></div>`;
+  }
+}
+
+function renum(){
+  document.querySelectorAll('.crow .crow-num').forEach((el,i)=>el.textContent=i+1);
+}
+
+function getCompRows(){
+  return [...document.querySelectorAll('.crow')].map(row=>({
+    nombre:row.querySelector('.cn-inp').value.trim(),
+    cantidad:row.querySelector('.cq-inp').value,
+    unidad:row.querySelector('.cu-sel').value,
+  })).filter(c=>c.nombre);
+}
+
+/* ──────── PICKER MODAL ──────── */
+function openPickerModal(){
+  pickerSel=new Set();
+  document.getElementById('picker-search').value='';
+  renderPicker();
+  document.getElementById('picker-ov').classList.add('open');
+}
+function closePicker(){document.getElementById('picker-ov').classList.remove('open');}
+
+function renderPicker(){
+  const q=document.getElementById('picker-search').value.toLowerCase();
+  const list=document.getElementById('picker-list');
+  let html='';
+  CATALOGO_BASE.forEach(cat=>{
+    const items=cat.items.filter(it=>!q||it.toLowerCase().includes(q));
+    if(!items.length)return;
+    html+=`<div style="width:100%;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:8px 0 4px;">${esc(cat.cat)}</div>`;
+    items.forEach(it=>{
+      const sel=pickerSel.has(it);
+      html+=`<button onclick="togglePicker('${esc(it)}')" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:.5px solid;transition:all .15s;font-family:inherit;
+        background:${sel?'var(--navy)':'var(--surface)'};
+        color:${sel?'#fff':'var(--text)'};
+        border-color:${sel?'var(--navy)':'var(--border-md)'};
+      ">
+        ${sel?'<i class="ti ti-check" style="font-size:13px"></i>':''}${esc(it)}
+      </button>`;
+    });
+  });
+  list.innerHTML=html||'<p style="color:var(--muted);font-size:13px">Sin resultados.</p>';
+}
+
+function togglePicker(name){
+  if(pickerSel.has(name)) pickerSel.delete(name);
+  else pickerSel.add(name);
+  renderPicker();
+}
+
+function confirmPicker(){
+  if(!pickerSel.size){toast('Selecciona al menos un componente.','err');return;}
+  pickerSel.forEach(name=>addCompRow(name,'','unidades',false));
+  closePicker();
+  toast(`${pickerSel.size} componente${pickerSel.size>1?'s':''} agregado${pickerSel.size>1?'s':''}`,'ok');
+}
+
+/* ──────── MODAL FORM ──────── */
+function setTipo(tipo){
+  document.getElementById('f-tipo').value=tipo;
+  document.getElementById('topt-entrega').classList.toggle('active',tipo==='entrega');
+  document.getElementById('topt-recojo').classList.toggle('active',tipo==='recojo');
+  document.getElementById('comp-section-box').classList.toggle('is-recojo',tipo==='recojo');
+  document.getElementById('comp-section-title').innerHTML=tipo==='recojo'
+    ?'<i class="ti ti-packages" aria-hidden="true"></i> Componentes recogidos'
+    :'<i class="ti ti-packages" aria-hidden="true"></i> Componentes entregados';
+  document.getElementById('lbl-fecha').textContent=tipo==='recojo'?'Fecha de recojo *':'Fecha de entrega *';
+  document.getElementById('lbl-pers').textContent=tipo==='recojo'?'Personal que entrega *':'Personal receptor *';
+  const mtitleBase=document.getElementById('f-id').value?'Editar':'Nuevo';
+  document.getElementById('mtitle').textContent=`${mtitleBase} ${tipo==='recojo'?'recojo':'registro de entrega'}`;
+  const ico=document.querySelector('#mov .mhdr-ico');
+  if(ico){
+    ico.className='mhdr-ico '+(tipo==='recojo'?'':'blue');
+    if(tipo==='recojo'){ico.style.background='var(--coral6)';ico.style.color='var(--coral3)';}
+    else{ico.style.background='';ico.style.color='';}
+    ico.innerHTML=`<i class="ti ${tipo==='recojo'?'ti-package-import':'ti-package'}"></i>`;
+  }
+}
+
+function openModal(id,tipoDefault){
+  document.getElementById('comp-rows').innerHTML=`<div class="empty" style="padding:1.5rem .5rem"><i class="ti ti-inbox" style="font-size:32px;margin-bottom:.4rem"></i><p style="font-size:13px">Agrega componentes usando los botones de arriba</p></div>`;
+  rowN=0;
+  if(id){
+    const r=registros.find(x=>x.id===id);if(!r)return;
+    document.getElementById('f-id').value=r.id;
+    document.getElementById('f-fecha').value=r.fecha;
+    document.getElementById('f-muni').value=r.municipio;
+    document.getElementById('f-ubic').value=r.ubicacion;
+    document.getElementById('f-pers').value=r.personal;
+    document.getElementById('f-ing').value=r.ingeniero;
+    document.getElementById('f-obs').value=r.observaciones||'';
+    (r.componentes||[]).forEach(c=>addCompRow(c.nombre,c.cantidad,c.unidad||'unidades'));
+    setTipo(r.tipo||'entrega');
+  } else {
+    document.getElementById('f-id').value='';
+    ['f-muni','f-ubic','f-pers','f-ing','f-obs'].forEach(x=>document.getElementById(x).value='');
+    document.getElementById('f-fecha').value=new Date().toISOString().slice(0,10);
+    setTipo(tipoDefault||'entrega');
+  }
+  document.getElementById('mov').classList.add('open');
+}
+function closeModal(){document.getElementById('mov').classList.remove('open');}
+function closeModalIfOverlay(e){if(e.target===document.getElementById('mov'))closeModal();}
+function editRegistro(id){openModal(id);}
+
+async function deleteRegistro(id){
+  const r=registros.find(x=>x.id===id);if(!r)return;
+  const accion=r.tipo==='recojo'?'recojo':'registro de entrega';
+  if(!confirm(`¿Eliminar el ${accion} de ${r.municipio} (${fDate(r.fecha)})?`))return;
+  toast('Eliminando...','info');
+  const ok=await sbDelete(id);
+  if(ok){
+    registros=registros.filter(x=>x.id!==id);
+    try{localStorage.setItem(SK,JSON.stringify(registros));}catch(_){}
+    refresh();
+    toast(`${r.tipo==='recojo'?'Recojo':'Registro'} eliminado`,'ok');
+  }else{
+    toast('Error al eliminar. Verifica tu conexión.','err');
+  }
+}
+
+async function saveRegistro(){
+  const fecha=document.getElementById('f-fecha').value;
+  const municipio=document.getElementById('f-muni').value.trim();
+  const ubicacion=document.getElementById('f-ubic').value.trim();
+  const personal=document.getElementById('f-pers').value.trim();
+  const ingeniero=document.getElementById('f-ing').value.trim();
+  const observaciones=document.getElementById('f-obs').value.trim();
+  const componentes=getCompRows();
+  if(!fecha||!municipio||!ubicacion||!personal||!ingeniero){toast('Completa todos los campos obligatorios.','err');return;}
+  if(!componentes.length){toast('Agrega al menos un componente.','err');return;}
+  const bad=componentes.find(c=>!c.cantidad||parseInt(c.cantidad)<1);
+  if(bad){toast(`Indica la cantidad de "${bad.nombre}".`,'err');return;}
+  const existeId=document.getElementById('f-id').value;
+  const id=existeId||genId();
+  const tipo=document.getElementById('f-tipo').value||'entrega';
+  const reg={id,tipo,fecha,municipio,ubicacion,personal,ingeniero,observaciones,componentes};
+  const label=tipo==='recojo'?'Recojo':'Registro';
+  toast('Guardando...','info');
+  let ok;
+  if(existeId){
+    ok=await sbUpdate(reg);
+    if(ok){
+      const idx=registros.findIndex(r=>r.id===id);
+      if(idx>=0)registros[idx]=reg;
+    }
+  }else{
+    ok=await sbInsert(reg);
+    if(ok) registros.unshift(reg);
+  }
+  if(ok){
+    try{localStorage.setItem(SK,JSON.stringify(registros));}catch(_){}
+    closeModal();refresh();
+    toast(`${label} ${existeId?'actualizado':'guardado'}`,'ok');
+  }else{
+    toast('Error al guardar. Verifica tu conexión.','err');
+  }
+}
+
+/* ──────── DETALLE ──────── */
+function viewRegistro(id){
+  const r=registros.find(x=>x.id===id);if(!r)return;
+  const esRecojo=r.tipo==='recojo';
+  document.getElementById('dtitle').textContent=`${r.municipio} · ${fDate(r.fecha)}`;
+  const comps=r.componentes||[];
+  const tu=comps.reduce((s,c)=>s+(parseInt(c.cantidad)||0),0);
+  document.getElementById('dbody').innerHTML=`
+    <div class="dsec">
+      <div class="dsec-title">Información general</div>
+      <div class="dgrid">
+        <div class="dfield" style="grid-column:1/-1"><label>Tipo de movimiento</label><div class="dval"><span class="badge-tipo ${esRecojo?'recojo':'entrega'}"><i class="ti ${esRecojo?'ti-package-import':'ti-truck-delivery'}" style="font-size:12px"></i> ${esRecojo?'Recojo desde municipio':'Entrega a municipio'}</span></div></div>
+        <div class="dfield"><label>Fecha</label><div class="dval">${fDate(r.fecha)}</div></div>
+        <div class="dfield"><label>Municipio</label><div class="dval">${esc(r.municipio)}</div></div>
+        <div class="dfield" style="grid-column:1/-1"><label>Ubicación</label><div class="dval">${esc(r.ubicacion)}</div></div>
+        <div class="dfield"><label>${esRecojo?'Personal que entrega':'Personal receptor'}</label><div class="dval">${esc(r.personal)}</div></div>
+        <div class="dfield"><label>Ingeniero a cargo</label><div class="dval">${esc(r.ingeniero)}</div></div>
+        ${r.observaciones?`<div class="dfield" style="grid-column:1/-1"><label>Observaciones</label><div class="dval" style="color:var(--muted);font-weight:400">${esc(r.observaciones)}</div></div>`:''}
+      </div>
+    </div>
+    <div class="dsec">
+      <div class="dsec-title">${comps.length} componente${comps.length!==1?'s':''} ${esRecojo?'recogido'+(comps.length!==1?'s':''):'entregado'+(comps.length!==1?'s':'')} · ${tu} unidades en total</div>
+      <div class="twrap">
+      <table class="dcomp-table">
+        <thead><tr><th>#</th><th>Componente</th><th>Cantidad</th><th>Unidad</th></tr></thead>
+        <tbody>${comps.map((c,i)=>`<tr>
+          <td style="color:var(--muted)">${i+1}</td>
+          <td style="font-weight:600">${esc(c.nombre)}</td>
+          <td><strong>${esc(c.cantidad)}</strong></td>
+          <td style="color:var(--muted)">${esc(c.unidad||'unidades')}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  document.getElementById('dov').classList.add('open');
+}
+function closeDetail(){document.getElementById('dov').classList.remove('open');}
+
+/* ──────── REPORTE ──────── */
+function renderReport(){
+  const mu=(document.getElementById('rep-muni')||{value:''}).value;
+  const ing=(document.getElementById('rep-ing')||{value:''}).value;
+  const tp=(document.getElementById('rep-tipo')||{value:''}).value;
+  let data=registros.filter(r=>(!mu||r.municipio===mu)&&(!ing||r.ingeniero===ing)&&(!tp||r.tipo===tp));
+  const el=document.getElementById('rep-content');
+  if(!data.length){el.innerHTML=`<div class="empty"><i class="ti ti-chart-bar-off"></i><p>Sin datos para mostrar.</p></div>`;return;}
+  const grouped={};
+  data.forEach(r=>{if(!grouped[r.municipio])grouped[r.municipio]=[];grouped[r.municipio].push(r);});
+  const totR=data.length,totU=data.reduce((s,r)=>s+totalU(r),0),totM=Object.keys(grouped).length;
+  const totEnt=data.filter(r=>r.tipo!=='recojo').length, totRec=data.filter(r=>r.tipo==='recojo').length;
+  let html=`<div class="stats-grid" style="margin-bottom:1.5rem">
+    <div class="scard c-blue"><div class="scard-ico"><i class="ti ti-report" aria-hidden="true"></i></div><div><div class="scard-label">Movimientos</div><div class="scard-val">${totR}</div></div></div>
+    <div class="scard c-teal"><div class="scard-ico"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div><div><div class="scard-label">Entregas</div><div class="scard-val">${totEnt}</div></div></div>
+    <div class="scard c-coral"><div class="scard-ico"><i class="ti ti-package-import" aria-hidden="true"></i></div><div><div class="scard-label">Recojos</div><div class="scard-val">${totRec}</div></div></div>
+    <div class="scard c-amber"><div class="scard-ico"><i class="ti ti-box" aria-hidden="true"></i></div><div><div class="scard-label">Unidades</div><div class="scard-val">${totU.toLocaleString()}</div></div></div>
+    <div class="scard c-purple"><div class="scard-ico"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><div class="scard-label">Municipios</div><div class="scard-val">${totM}</div></div></div>
+  </div>`;
+  Object.keys(grouped).sort().forEach(muni=>{
+    const items=grouped[muni];
+    const tu=items.reduce((s,r)=>s+totalU(r),0);
+    html+=`<div class="rgroup">
+      <div class="rgroup-title">
+        <span><i class="ti ti-map-pin" style="margin-right:6px" aria-hidden="true"></i>${esc(muni)}</span>
+        <span class="rgroup-meta">${items.length} movimiento${items.length>1?'s':''} · ${tu.toLocaleString()} unidades</span>
+      </div>
+      <div class="twrap"><table>
+        <thead><tr><th>Tipo</th><th>Fecha</th><th>Componentes</th><th>Ubicación</th><th>Personal</th><th>Ingeniero</th><th>Obs.</th></tr></thead>
+        <tbody>${items.sort((a,b)=>a.fecha>b.fecha?-1:1).map(r=>{
+          const esRecojo=r.tipo==='recojo';
+          const ch=(r.componentes||[]).map(c=>`<div class="citem"><span class="cname">${esc(c.nombre)}</span><span class="cqty">${esc(c.cantidad)} ${esc(c.unidad||'u.')}</span></div>`).join('');
+          return `<tr>
+            <td><span class="badge-tipo ${esRecojo?'recojo':'entrega'}"><i class="ti ${esRecojo?'ti-package-import':'ti-truck-delivery'}" style="font-size:11px"></i> ${esRecojo?'Recojo':'Entrega'}</span></td>
+            <td style="white-space:nowrap">${fDate(r.fecha)}</td>
+            <td><div class="clist">${ch}</div></td>
+            <td style="color:var(--muted);font-size:12px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.ubicacion)}</td>
+            <td style="font-size:12px">${esc(r.personal)}</td>
+            <td><span class="badge b-teal" style="font-size:11px">${esc(r.ingeniero)}</span></td>
+            <td style="color:var(--muted);font-size:12px">${esc(r.observaciones||'—')}</td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+/* ──────── EXPORT ──────── */
+function exportCSV(){
+  const mu=(document.getElementById('rep-muni')||{value:''}).value;
+  const ing=(document.getElementById('rep-ing')||{value:''}).value;
+  const tp=(document.getElementById('rep-tipo')||{value:''}).value;
+  let data=registros.filter(r=>(!mu||r.municipio===mu)&&(!ing||r.ingeniero===ing)&&(!tp||r.tipo===tp));
+  const hdr=['Tipo','Fecha','Municipio','Componente','Cantidad','Unidad','Ubicacion','Personal','Ingeniero','Observaciones'];
+  const rows=[];
+  data.forEach(r=>(r.componentes||[]).forEach(c=>
+    rows.push([r.tipo==='recojo'?'Recojo':'Entrega',r.fecha,r.municipio,c.nombre,c.cantidad,c.unidad||'unidades',r.ubicacion,r.personal,r.ingeniero,r.observaciones||'']
+      .map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))
+  ));
+  const csv=[hdr.join(','),...rows].join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=`DRTC_Puno_${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(url);
+  toast('CSV exportado','ok');
+}
+
+/* ──────── INVENTARIO (CONTEO VISUAL) ──────── */
+let invView='cards';
+function setInvView(v){
+  invView=v;
+  document.getElementById('inv-view-cards').classList.toggle('active',v==='cards');
+  document.getElementById('inv-view-matrix').classList.toggle('active',v==='matrix');
+  renderInventario();
+}
+
+/* Construye estructura: { municipio: { componente: {ent, rec} } } más totales globales por componente */
+function buildInventarioData(){
+  const muFilter=(document.getElementById('inv-muni')||{value:''}).value;
+  const compFilter=(document.getElementById('inv-comp')||{value:''}).value;
+  const byMuni={};
+  registros.forEach(r=>{
+    if(muFilter&&r.municipio!==muFilter)return;
+    if(!byMuni[r.municipio])byMuni[r.municipio]={};
+    (r.componentes||[]).forEach(c=>{
+      if(compFilter&&c.nombre!==compFilter)return;
+      if(!byMuni[r.municipio][c.nombre])byMuni[r.municipio][c.nombre]={ent:0,rec:0,unidad:c.unidad||'unidades'};
+      const qty=parseInt(c.cantidad)||0;
+      if(r.tipo==='recojo')byMuni[r.municipio][c.nombre].rec+=qty;
+      else byMuni[r.municipio][c.nombre].ent+=qty;
+    });
+  });
+  // limpia municipios sin componentes tras filtro
+  Object.keys(byMuni).forEach(m=>{if(!Object.keys(byMuni[m]).length)delete byMuni[m];});
+  return byMuni;
+}
+
+function renderInventario(){
+  const data=buildInventarioData();
+  const munis=Object.keys(data).sort();
+  // stats generales
+  let totEnt=0,totRec=0,compsSet=new Set();
+  munis.forEach(m=>Object.keys(data[m]).forEach(c=>{totEnt+=data[m][c].ent;totRec+=data[m][c].rec;compsSet.add(c);}));
+  document.getElementById('stats-grid-inv').innerHTML=`
+    <div class="scard c-blue"><div class="scard-ico"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><div class="scard-label">Municipios con datos</div><div class="scard-val">${munis.length}</div></div></div>
+    <div class="scard c-teal"><div class="scard-ico"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div><div><div class="scard-label">Total entregado</div><div class="scard-val">${totEnt.toLocaleString()}</div></div></div>
+    <div class="scard c-coral"><div class="scard-ico"><i class="ti ti-package-import" aria-hidden="true"></i></div><div><div class="scard-label">Total recogido</div><div class="scard-val">${totRec.toLocaleString()}</div></div></div>
+    <div class="scard c-purple"><div class="scard-ico"><i class="ti ti-packages" aria-hidden="true"></i></div><div><div class="scard-label">Tipos de componente</div><div class="scard-val">${compsSet.size}</div></div></div>
+  `;
+  const el=document.getElementById('inv-content');
+  if(!munis.length){
+    el.innerHTML=`<div class="empty"><i class="ti ti-package-off"></i><p>Sin datos para mostrar con estos filtros.</p></div>`;
+    return;
+  }
+  if(invView==='matrix') renderInvMatrix(data,munis,el);
+  else renderInvCards(data,munis,el);
+}
+
+function renderInvCards(data,munis,el){
+  let html=`<div class="inv-legend">
+    <span><i style="background:var(--teal4)"></i> Entregado</span>
+    <span><i style="background:var(--coral4)"></i> Recogido</span>
+    <span><i style="background:var(--navy4)"></i> Neto actual en el municipio</span>
+  </div><div class="inv-grid">`;
+  munis.forEach(muni=>{
+    const comps=data[muni];
+    const names=Object.keys(comps).sort((a,b)=>a.localeCompare(b));
+    const netTotal=names.reduce((s,n)=>s+(comps[n].ent-comps[n].rec),0);
+    html+=`<div class="inv-card">
+      <div class="inv-card-hdr">
+        <div class="inv-card-muni"><i class="ti ti-map-pin" aria-hidden="true"></i> ${esc(muni)}</div>
+        <div class="inv-card-net">Neto: ${netTotal.toLocaleString()}</div>
+      </div>
+      <div class="inv-card-body">
+        ${names.map(n=>{
+          const c=comps[n];
+          const net=c.ent-c.rec;
+          const max=Math.max(c.ent,c.rec,1);
+          const wEnt=c.ent/max*100, wRec=c.rec/max*100;
+          return `<div class="inv-row">
+              <div class="inv-row-name">${esc(n)}</div>
+              <div class="inv-row-nums">
+                <span class="inv-pill ${c.ent?'ent':'zero'}" title="Entregado">+${c.ent}</span>
+                <span class="inv-pill ${c.rec?'rec':'zero'}" title="Recogido">−${c.rec}</span>
+                <span class="inv-pill net" title="Neto (entregado − recogido)">${net>=0?'':'−'}${Math.abs(net)} ${esc(c.unidad)}</span>
+              </div>
+            </div>
+            <div class="inv-bar-wrap">
+              <div class="inv-bar-track">
+                <div class="inv-bar-ent" style="width:${wEnt}%"></div>
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  el.innerHTML=html;
+}
+
+function renderInvMatrix(data,munis,el){
+  const allComps=[...new Set(munis.flatMap(m=>Object.keys(data[m])))].sort((a,b)=>a.localeCompare(b));
+  let html=`<div class="inv-legend">
+    <span><i style="background:var(--navy4)"></i> Neto = Entregado − Recogido</span>
+    <span style="font-weight:500">Debajo de cada total: entregado (+) y recogido (−)</span>
+  </div>
+  <div class="twrap matrix-wrap"><table class="matrix-table">
+    <thead><tr><th>Componente</th>${munis.map(m=>`<th>${esc(m)}</th>`).join('')}<th>Total general</th></tr></thead>
+    <tbody>${allComps.map(comp=>{
+      let totEnt=0,totRec=0;
+      const cells=munis.map(m=>{
+        const c=data[m][comp];
+        if(!c)return `<td style="color:var(--gray4)">—</td>`;
+        totEnt+=c.ent;totRec+=c.rec;
+        const net=c.ent-c.rec;
+        return `<td><span class="matrix-cell"><span class="matrix-net">${net}</span><span class="matrix-sub">+${c.ent} / −${c.rec}</span></span></td>`;
+      }).join('');
+      const netT=totEnt-totRec;
+      return `<tr><td>${esc(comp)}</td>${cells}<td style="font-weight:700;background:var(--navy6);color:var(--navy2)"><span class="matrix-cell"><span class="matrix-net">${netT}</span><span class="matrix-sub" style="color:var(--navy3)">+${totEnt} / −${totRec}</span></span></td></tr>`;
+    }).join('')}</tbody>
+  </table></div>`;
+  el.innerHTML=html;
+}
+
+/* ──────── TOAST ──────── */
+function toast(msg,type='info'){
+  const el=document.getElementById('toast');
+  el.innerHTML=`<i class="ti ti-${type==='ok'?'check':type==='err'?'alert-triangle':'info-circle'}"></i> ${msg}`;
+  el.className=`toast show ${type}`;
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3200);
+}
+
+function refresh(){populateFilters();renderStats();renderTable('entrega');renderTable('recojo');}
+checkAuth();
+</script>
+</body>
+</html>
